@@ -1,1393 +1,1484 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Correo Real de Oriente — Para Paula ✨</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Rey Mago favorita — Carta Oficial</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-deep: #070b18;
+            --bg-indigo: #11152c;
+            --bg-plum: #1e132c;
+            --gold-bright: #f5c84b;
+            --gold-mid: #d4a017;
+            --gold-soft: rgba(245, 200, 75, 0.16);
+            --text-main: #e8ecf5;
+            --text-muted: #9aa6c2;
+            --glass-bg: rgba(16, 22, 42, 0.62);
+            --glass-border: rgba(245, 200, 75, 0.22);
+            --danger: #f87171;
+            --emerald: #34d399;
+        }
 
-  <!-- Google Fonts: Cinzel Decorative, Cinzel, Great Vibes y Cormorant Garamond -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-  <style>
-    :root {
-      --gold-bright: #fef08a;
-      --gold-primary: #d4af37;
-      --gold-deep: #8a6012;
-      --night-void: #020511;
-      --night-royal: #091332;
-      --wax-red-light: #b91c1c;
-      --wax-red-dark: #450a0a;
-    }
+        html, body {
+            min-height: 100%;
+            background: radial-gradient(circle at 18% 12%, rgba(76, 42, 112, 0.28), transparent 42%),
+                        radial-gradient(circle at 85% 80%, rgba(212, 160, 23, 0.12), transparent 45%),
+                        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-indigo) 52%, var(--bg-plum) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
+        /* Canvas de fondo animado (estrellas + fugaces) */
+        #sky-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100dvh;
-      background: #020511;
-      color: #f8fafc;
-      font-family: 'Cormorant Garamond', serif;
-      overflow-x: hidden;
-    }
+        /* Canvas de confeti / corazones por encima */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
 
-    .font-cinzel-dec { font-family: 'Cinzel Decorative', serif; }
-    .font-cinzel { font-family: 'Cinzel', serif; }
-    .font-vibes { font-family: 'Great Vibes', cursive; }
-    .font-serif-royal { font-family: 'Cormorant Garamond', serif; }
+        .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
 
-    /* Lienzo de paisaje nocturno, caravana de Reyes Magos y partículas */
-    #night-sky-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
-    }
+        .gold-text {
+            background: linear-gradient(135deg, #fce28c 0%, var(--gold-bright) 48%, var(--gold-mid) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    /* Degradado metálico dorado */
-    .gold-foil {
-      background: linear-gradient(135deg, #fff7cc 0%, #eab308 35%, #fef08a 60%, #b45309 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+        /* Tarjetas Glassmorphism */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
 
-    /* FASE 1: RADAR ASTRAL */
-    .radar-ring {
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 50%;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
+        .glass-card:hover {
+            border-color: rgba(245, 200, 75, 0.42);
+        }
 
-    .radar-sweep {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(250, 204, 21, 0.35) 0deg, rgba(250, 204, 21, 0.05) 55deg, transparent 95deg);
-      animation: spinRadar 3.6s linear infinite;
-    }
+        /* ========================================== */
+        /* 1. PANTALLA DE INICIO (SOBRE SELLADO)      */
+        /* ========================================== */
+        #envelope-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            background: rgba(7, 11, 24, 0.92);
+            backdrop-filter: blur(10px);
+            transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s;
+        }
 
-    @keyframes spinRadar {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+        #envelope-screen.hidden-screen {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
 
-    /* FASE 2: SOBRE REAL 3D CON SELLO DE LACRE INTERACTIVO */
-    .envelope-stage {
-      perspective: 1400px;
-      width: 100%;
-      max-width: 410px;
-      padding: 1rem;
-      z-index: 15;
-    }
+        .envelope-card {
+            max-width: 540px;
+            width: 100%;
+            padding: 2.75rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
 
-    .royal-envelope {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10.8;
-      background: linear-gradient(155deg, #13234c 0%, #09122b 60%, #050b1c 100%);
-      border-radius: 16px;
-      border: 1.5px solid rgba(212, 175, 55, 0.65);
-      box-shadow:
-        0 28px 65px rgba(0, 0, 0, 0.85),
-        0 0 38px rgba(212, 175, 55, 0.22),
-        inset 0 0 30px rgba(212, 175, 55, 0.14);
-      transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
-    }
+        .envelope-card::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(245, 200, 75, 0.18);
+            border-radius: 18px;
+            pointer-events: none;
+        }
 
-    /* Marco filigrana interior del sobre */
-    .royal-envelope::before {
-      content: '';
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(253, 224, 71, 0.25);
-      border-radius: 11px;
-      pointer-events: none;
-      z-index: 5;
-    }
+        .crown-badge {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 1.4rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 30%, rgba(245, 200, 75, 0.28), rgba(212, 160, 23, 0.08));
+            border: 1px solid rgba(245, 200, 75, 0.45);
+            box-shadow: 0 0 28px rgba(245, 200, 75, 0.18);
+            animation: floatSlow 4s ease-in-out infinite;
+            font-size: 1.85rem;
+        }
 
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 58%;
-      background: linear-gradient(180deg, #1b3168 0%, #0d1a3d 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      transform-origin: top center;
-      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 4;
-      border-top-left-radius: 15px;
-      border-top-right-radius: 15px;
-    }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
 
-    .envelope-flap::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 86%, rgba(250, 204, 21, 0.75) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-    }
+        .eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+            opacity: 0.92;
+        }
 
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      border-radius: 15px;
-      overflow: hidden;
-      z-index: 3;
-      pointer-events: none;
-    }
+        .envelope-title {
+            font-size: clamp(1.75rem, 5vw, 2.55rem);
+            font-weight: 700;
+            line-height: 1.22;
+            margin-bottom: 1rem;
+        }
 
-    .envelope-pocket::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(20, 36, 75, 0.96) 0%, rgba(9, 17, 38, 0.99) 100%);
-      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
-    }
+        .envelope-sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 400px;
+            margin: 0 auto 2rem;
+        }
 
-    /* Sello de lacre real con anillo de progreso SVG */
-    .wax-seal-btn {
-      position: absolute;
-      top: 52%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: none;
-      transition: transform 0.25s ease;
-    }
+        .wax-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 1rem 1.85rem;
+            border-radius: 16px;
+            border: 1px solid rgba(245, 200, 75, 0.55);
+            background: radial-gradient(circle at 28% 25%, #9c1f39, #540f1e 72%, #2e0710);
+            color: #fce8a6;
+            font-weight: 600;
+            font-size: 0.96rem;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 4px rgba(255, 255, 255, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
 
-    .wax-seal-btn:active,
-    .wax-seal-btn.pressing {
-      transform: translate(-50%, -50%) scale(0.94);
-    }
+        .wax-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 16px 36px rgba(156, 31, 57, 0.45), 0 0 22px rgba(245, 200, 75, 0.22);
+        }
 
-    .wax-core {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 28%, #ef4444 0%, #991b1b 52%, #450a0a 100%);
-      box-shadow:
-        0 8px 20px rgba(0, 0, 0, 0.8),
-        0 0 24px rgba(239, 68, 68, 0.45),
-        inset 0 2px 5px rgba(254, 202, 202, 0.45),
-        inset 0 -4px 8px rgba(30, 4, 4, 0.85);
-      border: 2px solid #d4af37;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+        .wax-btn:active {
+            transform: scale(0.97);
+        }
 
-    .wax-core::before {
-      content: '';
-      position: absolute;
-      inset: 5px;
-      border-radius: 50%;
-      border: 1px dashed rgba(253, 224, 71, 0.65);
-    }
+        /* ========================================== */
+        /* CONTENIDO PRINCIPAL                        */
+        /* ========================================== */
+        #letter-main {
+            position: relative;
+            z-index: 10;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 3.5rem 1.15rem 5rem;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+            display: none;
+        }
 
-    .progress-ring-circle {
-      transition: stroke-dashoffset 0.05s linear;
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
+        #letter-main.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-    .royal-envelope.opened .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
+        .header-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
 
-    .royal-envelope.opened .wax-seal-btn {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.3);
-      pointer-events: none;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 1rem;
+            border-radius: 999px;
+            background: var(--gold-soft);
+            border: 1px solid rgba(245, 200, 75, 0.35);
+            color: var(--gold-bright);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
 
-    /* FASE 3: PERGAMINO REAL IMPERIAL */
-    .parchment-wrapper {
-      width: 100%;
-      max-width: 580px;
-      padding: 1rem;
-      z-index: 20;
-      opacity: 0;
-      transform: translateY(30px) scale(0.96);
-      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+        .main-title {
+            font-size: clamp(2.15rem, 6vw, 3.6rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 0.65rem;
+        }
 
-    .parchment-wrapper.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+        .main-subtitle {
+            font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+            color: var(--text-muted);
+            font-style: italic;
+        }
 
-    .parchment-card {
-      position: relative;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.82), transparent 55%),
-        radial-gradient(circle at 88% 92%, rgba(214, 180, 125, 0.45), transparent 60%),
-        linear-gradient(180deg, #fefaf0 0%, #f7ebd3 52%, #eddab7 100%);
-      color: #271a0c;
-      border-radius: 18px;
-      padding: 1.5rem 1.15rem;
-      border: 2px solid #d4af37;
-      box-shadow:
-        0 30px 75px rgba(0, 0, 0, 0.9),
-        0 0 40px rgba(212, 175, 55, 0.25),
-        inset 0 0 40px rgba(180, 130, 30, 0.16);
-    }
+        .section-block {
+            margin-bottom: 2.5rem;
+        }
 
-    @media (min-width: 640px) {
-      .parchment-card {
-        padding: 2.35rem 2.15rem;
-      }
-    }
+        /* Intro card */
+        .intro-card {
+            padding: 2.1rem 1.8rem;
+            position: relative;
+        }
 
-    .parchment-frame {
-      border: 1px solid rgba(180, 130, 30, 0.45);
-      border-radius: 12px;
-      padding: 1.35rem 1rem;
-      position: relative;
-    }
+        .intro-card p {
+            font-size: 1.03rem;
+            color: #d6ddf0;
+            margin-bottom: 1.05rem;
+            font-weight: 300;
+        }
 
-    @media (min-width: 640px) {
-      .parchment-frame {
-        padding: 1.9rem 1.75rem;
-      }
-    }
+        .intro-card p:last-child {
+            margin-bottom: 0;
+        }
 
-    /* Sello de tinta animado "VERIFICADO" */
-    .official-ink-stamp {
-      display: inline-block;
-      border: 2px solid #991b1b;
-      color: #991b1b;
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transform: rotate(-4deg) scale(1.35);
-      opacity: 0;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-      box-shadow: inset 0 0 0 1px rgba(153, 27, 27, 0.3);
-    }
+        .intro-highlight {
+            padding: 1rem 1.2rem;
+            border-left: 3px solid var(--gold-bright);
+            background: rgba(245, 200, 75, 0.06);
+            border-radius: 0 12px 12px 0;
+            color: #fce8a6 !important;
+            font-weight: 400 !important;
+            font-style: italic;
+        }
 
-    .official-ink-stamp.stamped {
-      opacity: 0.9;
-      transform: rotate(-4deg) scale(1);
-    }
+        /* Títulos de sección */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            margin: 3.2rem 0 1.8rem;
+            text-align: center;
+        }
 
-    /* Párrafos con revelación progresiva */
-    .letter-paragraph {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
+        .section-heading .line {
+            height: 1px;
+            width: 48px;
+            background: linear-gradient(90deg, transparent, rgba(245, 200, 75, 0.55));
+        }
 
-    .letter-paragraph.revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
+        .section-heading .line.right {
+            background: linear-gradient(90deg, rgba(245, 200, 75, 0.55), transparent);
+        }
 
-    /* Tarjeta raspable (Scratch-off) */
-    .scratch-container {
-      position: relative;
-      width: 100%;
-      height: 86px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid #b45309;
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      box-shadow: inset 0 2px 8px rgba(146, 64, 14, 0.15);
-    }
+        .section-heading h2 {
+            font-size: clamp(1.65rem, 4vw, 2.35rem);
+            font-weight: 700;
+        }
 
-    #scratch-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-      touch-action: none;
-      z-index: 2;
-      transition: opacity 0.6s ease;
-    }
+        /* Grid de los 2 deseos */
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
 
-    /* Animaciones suaves */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .animate-float {
-      animation: floatSlow 4.2s ease-in-out infinite;
-    }
+        @media (min-width: 760px) {
+            .wishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
 
-    /* Permitir selección solo en inputs */
-    input, textarea {
-      user-select: text;
-    }
-  </style>
+        .wish-card {
+            padding: 1.75rem 1.55rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.15rem;
+        }
+
+        .wish-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .wish-tag {
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--gold-bright);
+            background: rgba(245, 200, 75, 0.11);
+            border: 1px solid rgba(245, 200, 75, 0.25);
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+        }
+
+        .wish-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 200, 75, 0.24);
+        }
+
+        .wish-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.25rem;
+        }
+
+        .wish-sub {
+            font-size: 0.82rem;
+            color: var(--gold-bright);
+            opacity: 0.88;
+            font-style: italic;
+            margin-bottom: 0.85rem;
+        }
+
+        .wish-text {
+            font-size: 0.94rem;
+            color: #cfd7ec;
+            margin-bottom: 0.85rem;
+        }
+
+        .wish-text strong {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Widgets dentro de tarjetas */
+        .widget-box {
+            background: rgba(7, 11, 24, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 0.55rem;
+            gap: 0.5rem;
+        }
+
+        .risk-status {
+            font-weight: 700;
+            font-size: 0.76rem;
+            color: var(--danger);
+        }
+
+        /* Slider personalizado */
+        input[type="range"].risk-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #34d399 0%, #f5c84b 48%, #f87171 100%);
+            outline: none;
+            margin: 0.35rem 0 0.7rem;
+            cursor: pointer;
+        }
+
+        input[type="range"].risk-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid var(--gold-mid);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+        }
+
+        .risk-caption {
+            font-size: 0.8rem;
+            color: #e2e8f0;
+            font-style: italic;
+            min-height: 2.3rem;
+        }
+
+        /* Botones secundarios */
+        .sub-btn {
+            width: 100%;
+            padding: 0.68rem 0.9rem;
+            border-radius: 12px;
+            border: 1px solid rgba(245, 200, 75, 0.28);
+            background: rgba(245, 200, 75, 0.08);
+            color: #fce28c;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .sub-btn:hover {
+            background: rgba(245, 200, 75, 0.16);
+            border-color: rgba(245, 200, 75, 0.45);
+        }
+
+        .sub-btn.center {
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .collapse-panel {
+            display: none;
+            margin-top: 0.65rem;
+            padding: 0.9rem 1rem;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(245, 200, 75, 0.18);
+            font-size: 0.83rem;
+            color: #cbd5e1;
+        }
+
+        .collapse-panel.open {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .collapse-panel ul {
+            padding-left: 1.1rem;
+            margin-top: 0.4rem;
+        }
+
+        .collapse-panel li {
+            margin-bottom: 0.3rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-status {
+            font-size: 0.7rem;
+            padding: 0.18rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .badge-status.signed {
+            background: rgba(52, 211, 153, 0.15);
+            color: var(--emerald);
+            border-color: rgba(52, 211, 153, 0.4);
+        }
+
+        /* ========================================== */
+        /* 4. CHECKLIST DE MÉRITOS 2026               */
+        /* ========================================== */
+        .audit-card {
+            padding: 2rem 1.65rem;
+        }
+
+        .audit-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .audit-score-wrap {
+            text-align: right;
+        }
+
+        .audit-score-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .audit-score {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(7, 11, 24, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            margin-bottom: 0.65rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #b38012 0%, var(--gold-bright) 60%, #fde69e 100%);
+            box-shadow: 0 0 14px rgba(245, 200, 75, 0.45);
+            transition: width 0.4s ease;
+        }
+
+        .verdict-line {
+            font-size: 0.88rem;
+            font-style: italic;
+            color: #fce28c;
+            margin-bottom: 1.35rem;
+            min-height: 1.4rem;
+        }
+
+        .checklist {
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.9rem 1rem;
+            border-radius: 15px;
+            background: rgba(7, 11, 24, 0.52);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: border-color 0.25s ease, background 0.25s ease;
+            user-select: none;
+        }
+
+        .check-item:hover {
+            border-color: rgba(245, 200, 75, 0.35);
+        }
+
+        .check-item input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .check-box {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            border: 1.5px solid rgba(245, 200, 75, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            font-size: 0.85rem;
+            color: #070b18;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .check-item input:checked ~ .check-box {
+            background: var(--gold-bright);
+            border-color: var(--gold-bright);
+        }
+
+        .check-item input:checked ~ .check-text {
+            color: #fff;
+        }
+
+        .check-item.checked {
+            background: rgba(245, 200, 75, 0.09);
+            border-color: rgba(245, 200, 75, 0.42);
+        }
+
+        .check-text {
+            font-size: 0.92rem;
+            color: #d1d9ee;
+        }
+
+        /* ========================================== */
+        /* 5. VOTACIÓN REAL                           */
+        /* ========================================== */
+        .vote-card {
+            padding: 2.5rem 1.65rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vote-title {
+            font-size: clamp(1.55rem, 4vw, 2.25rem);
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+        }
+
+        .vote-sub {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .vote-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            min-height: 76px;
+            position: relative;
+        }
+
+        .btn-approve {
+            padding: 0.98rem 1.7rem;
+            border-radius: 15px;
+            border: none;
+            background: linear-gradient(135deg, #d4a017 0%, #f5c84b 55%, #e5b732 100%);
+            color: #0b0f1e;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(245, 200, 75, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 2;
+        }
+
+        .btn-approve:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 34px rgba(245, 200, 75, 0.42);
+        }
+
+        .btn-coal {
+            padding: 0.98rem 1.45rem;
+            border-radius: 15px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(30, 41, 59, 0.85);
+            color: #cbd5e1;
+            font-weight: 500;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+            z-index: 2;
+        }
+
+        .btn-coal:hover {
+            background: rgba(51, 65, 85, 0.95);
+        }
+
+        /* ========================================== */
+        /* 6. CLÍMAX EMOTIVO (CARTA PROFUNDA)         */
+        /* ========================================== */
+        #emotional-climax {
+            display: none;
+            margin-top: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #emotional-climax.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-sheet {
+            background: linear-gradient(180deg, #1b1623 0%, #14121d 100%);
+            border: 1px solid rgba(245, 200, 75, 0.32);
+            border-radius: 28px;
+            padding: 2.75rem 2rem;
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6), inset 0 0 60px rgba(245, 200, 75, 0.04);
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .letter-sheet {
+                padding: 3.5rem 3.25rem;
+            }
+        }
+
+        .letter-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(245, 200, 75, 0.14);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .climax-eyebrow {
+            text-align: center;
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .climax-title {
+            text-align: center;
+            font-size: clamp(1.9rem, 5vw, 2.75rem);
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .climax-body p {
+            font-size: 1.04rem;
+            line-height: 1.88;
+            color: #e6e0d8;
+            margin-bottom: 1.35rem;
+            font-weight: 300;
+        }
+
+        .climax-body strong {
+            color: #fce8a6;
+            font-weight: 500;
+        }
+
+        .climax-signature {
+            margin-top: 2.2rem;
+            padding-top: 1.7rem;
+            border-top: 1px solid rgba(245, 200, 75, 0.22);
+            text-align: center;
+        }
+
+        .climax-signature p {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #f5dfb0;
+            margin-bottom: 1.5rem;
+        }
+
+        .climax-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .btn-love {
+            padding: 0.88rem 1.75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 200, 75, 0.55);
+            background: linear-gradient(135deg, rgba(245, 200, 75, 0.22), rgba(156, 31, 57, 0.35));
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-love:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 24px rgba(245, 200, 75, 0.3);
+        }
+
+        .btn-restart {
+            padding: 0.88rem 1.4rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-restart:hover {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.75rem;
+            font-size: 0.78rem;
+            color: rgba(154, 166, 194, 0.6);
+        }
+    </style>
 </head>
-<body class="flex flex-col items-center justify-center">
+<body>
 
-  <!-- Lienzo 2D: Cielo nocturno profundo, Estrella Guía y Caravana de los Reyes Magos -->
-  <canvas id="night-sky-canvas"></canvas>
+    <!-- Canvas de cielo estrellado y estrellas fugaces -->
+    <canvas id="sky-canvas"></canvas>
+    <!-- Canvas de confeti dorado y corazones -->
+    <canvas id="fx-canvas"></canvas>
 
-  <!-- Barra Superior Discreta: Acceso secreto triple-toque (izq) + Música Real (der) -->
-  <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 py-3 pointer-events-none">
-    <!-- Insignia discreta (Triple toque abre el modo edición oculto) -->
-    <button id="secret-creator-trigger" type="button" aria-label="Insignia Real" class="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/60 border border-amber-400/25 text-amber-200/75 text-[11px] font-cinzel tracking-widest backdrop-blur-md hover:border-amber-400/50 transition">
-      <span>✦</span>
-      <span>ORIENTE</span>
-    </button>
-
-    <!-- Control de Música Mágica -->
-    <button id="audio-toggle-btn" type="button" aria-label="Activar o silenciar melodía mágica" class="pointer-events-auto flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/75 border border-amber-400/45 text-amber-200 text-xs font-cinzel tracking-wider shadow-lg backdrop-blur-md hover:bg-slate-900 active:scale-95 transition">
-      <span id="audio-icon" class="text-sm">🔇</span>
-      <span id="audio-label">Melodía Real</span>
-    </button>
-  </header>
-
-  <!-- ======================================================================= -->
-  <!-- FASE 1: RADAR ASTRAL DE ORIENTE (INTERCEPTANDO LA CARTA DE PAULA)       -->
-  <!-- ======================================================================= -->
-  <section id="phase-radar" class="relative z-20 flex flex-col items-center justify-center text-center px-6 py-12 max-w-md w-full my-auto transition-opacity duration-700">
-    <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-7 flex items-center justify-center">
-      <div class="radar-ring w-full h-full"></div>
-      <div class="radar-ring w-3/4 h-3/4"></div>
-      <div class="radar-ring w-1/2 h-1/2"></div>
-      <div class="radar-sweep"></div>
-
-      <!-- Estrella central pulsante -->
-      <div class="relative z-10 w-12 h-12 rounded-full bg-amber-400/20 border border-amber-300/70 flex items-center justify-center shadow-[0_0_25px_rgba(253,224,71,0.65)]">
-        <svg class="w-7 h-7 text-amber-300 animate-pulse" viewBox="0 0 64 64" fill="currentColor">
-          <path d="M32 2 L36.5 23.5 L58 28 L36.5 32.5 L32 62 L27.5 32.5 L6 28 L27.5 23.5 Z" />
-        </svg>
-      </div>
-
-      <!-- Punto luminoso interceptado -->
-      <span id="radar-blip" class="absolute top-9 right-11 w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_12px_#fde047] opacity-0 transition-opacity duration-500"></span>
-    </div>
-
-    <p class="font-cinzel text-[11px] tracking-[0.28em] uppercase text-amber-300/85 mb-2">
-      Observatorio Astral de Oriente
-    </p>
-    <h1 id="radar-status-title" class="font-cinzel-dec text-lg sm:text-xl font-bold gold-foil mb-2">
-      Rastreando Buzón Real...
-    </h1>
-    <p id="radar-coords" class="font-mono text-xs text-amber-200/75 tracking-wider mb-6">
-      31°46'N 35°13'E • Vía Láctea
-    </p>
-
-    <button id="enter-envelope-btn" type="button" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-700 px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-slate-950 font-cinzel font-extrabold text-xs tracking-[0.16em] uppercase shadow-[0_0_25px_rgba(245,158,11,0.45)] hover:brightness-110 active:scale-95">
-      Ver Carta Oficial de Paula ✨
-    </button>
-  </section>
-
-  <!-- ======================================================================= -->
-  <!-- FASE 2: SOBRE REAL SELLADO CON LACRE INTERACTIVO                        -->
-  <!-- ======================================================================= -->
-  <main id="phase-envelope" class="envelope-stage hidden flex-col items-center justify-center my-auto pt-14 pb-8 opacity-0 transition-opacity duration-700">
-    <!-- Estrella de Belén superior -->
-    <div class="mb-4 text-center animate-float">
-      <svg class="w-11 h-11 mx-auto text-amber-300 drop-shadow-[0_0_16px_rgba(253,224,71,0.9)]" viewBox="0 0 64 64" fill="currentColor">
-        <path d="M32 2 L36.5 23.5 L58 28 L36.5 32.5 L32 62 L27.5 32.5 L6 28 L27.5 23.5 Z" />
-        <circle cx="32" cy="28" r="4" fill="#fffbeb" />
-      </svg>
-      <p class="font-cinzel text-[10px] sm:text-xs tracking-[0.28em] uppercase text-amber-300/90 mt-1">
-        Despacho Urgente de Sus Majestades
-      </p>
-    </div>
-
-    <!-- Sobre 3D -->
-    <div id="royal-envelope" class="royal-envelope">
-      <div class="envelope-flap"></div>
-      <div class="envelope-pocket"></div>
-
-      <!-- Botón Sello de Lacre con Anillo de Progreso -->
-      <button id="wax-seal-btn" type="button" class="wax-seal-btn" aria-label="Mantén pulsado el sello real para abrir la carta de Paula">
-        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 92 92">
-          <circle cx="46" cy="46" r="42" fill="none" stroke="rgba(253,224,71,0.22)" stroke-width="3.5" />
-          <circle id="seal-progress-circle" class="progress-ring-circle" cx="46" cy="46" r="42" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
-        </svg>
-        <div class="wax-core">
-          <svg class="w-8 h-8 text-amber-200 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM19 19C19 19.5523 18.5523 20 18 20H6C5.44772 20 5 19.5523 5 19V18H19V19Z" />
-          </svg>
-        </div>
-      </button>
-
-      <!-- Rotulación Dorada del Sobre -->
-      <div class="absolute bottom-3.5 left-3 right-3 z-5 text-center pointer-events-none">
-        <p class="font-cinzel text-[9px] sm:text-[10px] font-bold tracking-[0.18em] uppercase text-amber-200/90">
-          Certificado Oficial de Oriente
-        </p>
-        <p class="font-cinzel-dec text-xs sm:text-sm font-bold gold-foil">
-          Melchor • Gaspar • Baltasar
-        </p>
-        <p id="envelope-recipient-label" class="font-vibes text-2xl sm:text-3xl text-amber-100 mt-0.5 drop-shadow">
-          Para Paula
-        </p>
-      </div>
-    </div>
-
-    <p id="seal-instruction" class="mt-6 text-center text-xs sm:text-sm text-amber-200/85 font-serif-royal italic animate-pulse">
-      Mantén pulsado el sello real para romper el lacre...
-    </p>
-  </main>
-
-  <!-- ======================================================================= -->
-  <!-- FASE 3: PERGAMINO REAL DE PAULA                                         -->
-  <!-- ======================================================================= -->
-  <section id="phase-letter" class="parchment-wrapper hidden my-auto pt-16 pb-12">
-    <article class="parchment-card">
-      <div class="parchment-frame">
-
-        <!-- Cabecera Imperial -->
-        <div class="flex flex-col items-center text-center mb-5">
-          <div class="flex items-center gap-2 text-amber-700 mb-1">
-            <span>✦</span>
-            <svg class="w-6 h-6 text-amber-600" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM19 19C19 19.5523 18.5523 20 18 20H6C5.44772 20 5 19.5523 5 19V18H19V19Z" />
-            </svg>
-            <span>✦</span>
-          </div>
-
-          <h2 class="font-cinzel-dec text-sm sm:text-base font-black tracking-[0.16em] uppercase text-amber-950">
-            Correo Real de Oriente
-          </h2>
-          <p class="font-cinzel text-[10px] tracking-[0.22em] text-amber-800/85 uppercase mt-0.5">
-            Palacio de las Estrellas • Lejano Oriente
-          </p>
-
-          <!-- Sello de Tinta Oficial Animado -->
-          <div class="mt-3">
-            <span id="official-stamp" class="official-ink-stamp">
-              Carta Recibida y Verificada
-            </span>
-          </div>
-        </div>
-
-        <!-- Saludo Personalizado para Paula -->
-        <h3 class="font-vibes text-3xl sm:text-4xl text-amber-950 mb-4 leading-tight">
-          Querida <span id="letter-recipient-name">Paula</span>,
-        </h3>
-
-        <!-- Cuerpo de la Carta con Revelación Progresiva -->
-        <div id="letter-paragraphs" class="space-y-3.5 text-[16px] sm:text-[17.5px] leading-relaxed text-stone-900 font-serif-royal">
-          <p class="letter-paragraph" id="para-1">
-            Te escribimos desde el lejano Oriente, guiados por el resplandor de nuestra Estrella Guía, para confirmarte con inmensa alegría que <strong>hemos recibido tu carta</strong> en nuestro Buzón Real.
-          </p>
-          <p class="letter-paragraph" id="para-2">
-            Nuestros pajes reales han seguido cada uno de tus pasos este año y nos han contado lo maravillosa que eres: tu bondad, esa sonrisa tuya capaz de iluminar cualquier día y la forma tan bonita en la que cuidas a quienes te rodean.
-          </p>
-          <p class="letter-paragraph" id="para-3">
-            Por eso, nuestros camellos ya cruzan el desierto cargados de ilusión con una <strong>sorpresa muy especial preparada para ti</strong> que llegará mágicamente la noche del <strong>5 de enero</strong>.
-          </p>
-          <p class="letter-paragraph italic font-semibold text-amber-950" id="para-4">
-            Nunca pierdas esa luz tan única que tienes, Paula. Sigue creyendo siempre en la magia.
-          </p>
-        </div>
-
-        <!-- Tarjetas Interactivas de Sus Majestades (Melchor, Gaspar y Baltasar) -->
-        <div class="mt-6 pt-5 border-t border-amber-800/25">
-          <p class="text-[11px] font-cinzel uppercase tracking-[0.18em] text-amber-900/80 text-center mb-3">
-            Toca cada corona para leer su nota secreta para Paula
-          </p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-king="melchor" class="king-card-btn p-2.5 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 border border-amber-800/30 text-center transition active:scale-95">
-              <span class="block text-base mb-0.5">👑</span>
-              <span class="font-vibes text-xl sm:text-2xl text-amber-950 block leading-none">Melchor</span>
-              <span class="font-cinzel text-[9px] uppercase tracking-wider text-amber-800">Luz</span>
+    <!-- ========================================== -->
+    <!-- 1. PANTALLA DE INICIO: SOBRE REAL SELLADO  -->
+    <!-- ========================================== -->
+    <section id="envelope-screen">
+        <div class="glass-card envelope-card">
+            <div class="crown-badge" aria-hidden="true">👑</div>
+            <p class="eyebrow">Expediente Abierto · Noche de Reyes</p>
+            <h1 class="serif envelope-title">
+                <span class="gold-text">Para los Reyes Magos</span>
+            </h1>
+            <p class="envelope-sub" style="margin-bottom: 1.65rem; color: #dce3f3; font-style: italic; max-width: 440px;">
+                «Reyes: esta carta está escrita con la sangre de un camello con sobrepeso. No, mentira. Con tinta barata. Pero el contenido tiene exactamente la misma textura: espesa, innecesariamente violenta y una pérdida total de vuestro tiempo. Abridla, leedla y rezad para que el próximo año no me dé por pedir un riñón.»
+            </p>
+            <button id="open-btn" class="wax-btn">
+                <span>🕯️</span>
+                <span>Abrir bajo tu propio riesgo</span>
             </button>
-            <button type="button" data-king="gaspar" class="king-card-btn p-2.5 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 border border-amber-800/30 text-center transition active:scale-95">
-              <span class="block text-base mb-0.5">✨</span>
-              <span class="font-vibes text-xl sm:text-2xl text-amber-950 block leading-none">Gaspar</span>
-              <span class="font-cinzel text-[9px] uppercase tracking-wider text-amber-800">Incienso</span>
-            </button>
-            <button type="button" data-king="baltasar" class="king-card-btn p-2.5 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 border border-amber-800/30 text-center transition active:scale-95">
-              <span class="block text-base mb-0.5">🌟</span>
-              <span class="font-vibes text-xl sm:text-2xl text-amber-950 block leading-none">Baltasar</span>
-              <span class="font-cinzel text-[9px] uppercase tracking-wider text-amber-800">Mirra</span>
-            </button>
-          </div>
+        </div>
+    </section>
 
-          <!-- Caja de mensaje secreto del Rey seleccionado -->
-          <div id="king-note-box" class="mt-3 p-3 rounded-xl bg-amber-950/10 border border-amber-800/25 text-center text-sm italic text-amber-950 min-h-[3.2rem] flex items-center justify-center transition-all">
-            <span id="king-note-text">Pulsa sobre Melchor, Gaspar o Baltasar para descubrir lo que piensan de ti...</span>
-          </div>
+    <!-- ========================================== -->
+    <!-- CONTENIDO PRINCIPAL DE LA CARTA            -->
+    <!-- ========================================== -->
+    <main id="letter-main">
+
+        <!-- Cabecera -->
+        <header class="header-section">
+            <div class="pill">✨ Carta Oficial · Edición sin filtros</div>
+            <h1 class="serif main-title">
+                Queridos <span class="gold-text">Reyes Magos</span>
+            </h1>
+            <p class="serif main-subtitle">
+                (Que este año se resumen en una sola persona: tú, la que todavía no me ha dejado en la cuneta)
+            </p>
+        </header>
+
+        <!-- 2. INTRO SARCÁSTICA Y HUMOR NEGRO -->
+        <section class="glass-card intro-card section-block">
+            <p>
+                Hablemos claro y sin hipocresía: el mundo entero miente cuando dice que «lo importante es la intención». La única intención que sirve aquí es evitar que yo acabe en un cajón antes de tiempo. Y como los tres del camello se desentendieron hace años, la factura emocional y logística cae sobre la única persona con mi corazón y el contacto de mi seguro de vida: <strong>mis Reyes eres tú</strong>.
+            </p>
+            <p>
+                Para ahorrarte el suplicio de adivinar qué quiero, te lo dejo reducido a lo estrictamente necesario: <strong>dos peticiones con lógica de supervivencia básica</strong>.
+            </p>
+            <p class="intro-highlight">
+                “Dicen que todos morimos solos… pero si llegas al final de esta carta sin bloquearme y sin planear un accidente doméstico, se confirma que el amor verdadero existe (o que tienes una tolerancia clínica al daño emocional).”
+            </p>
+        </section>
+
+        <!-- 3. LOS DOS DESEOS OFICIALES -->
+        <div class="section-heading">
+            <span class="line"></span>
+            <h2 class="serif">Los Dos Deseos <span class="gold-text">Oficiales</span></h2>
+            <span class="line right"></span>
         </div>
 
-        <!-- Pista Secreta Raspable (Scratch-Off Dorado) -->
-        <div class="mt-6 pt-5 border-t border-amber-800/25">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-cinzel text-[11px] font-bold uppercase tracking-wider text-amber-950">
-              🎁 Pista Secreta de tu Regalo
-            </span>
-            <span class="font-cinzel text-[10px] text-amber-800 italic">
-              Raspa con el dedo
-            </span>
-          </div>
+        <section class="wishes-grid section-block">
 
-          <div class="scratch-container">
-            <div class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center z-1">
-              <p id="secret-clue-display" class="font-serif-royal font-bold text-base sm:text-lg text-amber-950 leading-snug">
-                ✨ Una experiencia inolvidable hecha a tu medida y llena de amor ✨
-              </p>
+            <!-- DESEO 1: HONDA CBR650R 2026 -->
+            <article class="glass-card wish-card">
+                <div>
+                    <div class="wish-top">
+                        <span class="wish-tag">Deseo 1 · Supervivencia Vial</span>
+                        <div class="wish-icon" aria-hidden="true">🏍️</div>
+                    </div>
+                    <h3 class="serif wish-title">Mantenimiento de la Honda</h3>
+                    <p class="wish-sub">Y en la casa oficial, no en el cementerio</p>
+                    <p class="wish-text">
+                        No es un capricho, es pura aritmética macabra: pagar la revisión oficial sale infinitamente más barato que un funeral en pleno invierno, una corona de flores decente o explicarle a la aseguradora por qué iba sin frenos.
+                    </p>
+                    <p class="wish-text">
+                        Tiene que ser el mantenimiento de la <strong>Honda en la casa oficial</strong>. Si los frenos fallan a alta velocidad, al menos el sello del concesionario hace mucho más difícil que alguien sospeche negligencia… y te ahorra la incomodidad de heredar mis deudas y mi cadáver incompleto.
+                    </p>
+
+                    <!-- Medidor interactivo de riesgo -->
+                    <div class="widget-box">
+                        <div class="widget-header">
+                            <span>Nivel de Riesgo Vital</span>
+                            <span id="risk-label" class="risk-status">50%</span>
+                        </div>
+                        <input id="risk-slider" class="risk-slider" type="range" min="0" max="100" value="50" aria-label="Nivel de riesgo si nos saltamos la revisión oficial">
+                        <p id="risk-caption" class="risk-caption">
+                            “Suena un golpe metálico raro en el motor... pero si acelero más fuerte dejo de escucharlo.”
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <button id="dealer-toggle" class="sub-btn" type="button">
+                        <span>📋 Checklist para evitar la morgue</span>
+                        <span id="dealer-arrow">▾</span>
+                    </button>
+                    <div id="dealer-panel" class="collapse-panel">
+                        <strong style="color: #fce28c;">Procedimientos para mantener al paciente entero:</strong>
+                        <ul>
+                            <li>Aceite y filtros nuevos (para que el motor no muera antes que el conductor).</li>
+                            <li>Frenos revisados al 100% (frenar antes del guardarraíl sigue siendo mejor que donar órganos).</li>
+                            <li>Cadena tensada y lubricada (evitar salir volando en la primera curva cerrada).</li>
+                            <li>Recibo oficial de la casa Honda: prueba documental de que intenté seguir vivo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- DESEO 2: CUCHILLO DE COCINA -->
+            <article class="glass-card wish-card">
+                <div>
+                    <div class="wish-top">
+                        <span class="wish-tag">Deseo 2 · Acero y Homicidio</span>
+                        <div class="wish-icon" aria-hidden="true">🔪</div>
+                    </div>
+                    <h3 class="serif wish-title">Un Buen Cuchillo de Cocina</h3>
+                    <p class="wish-sub">Acero eterno, japonés o alemán, para toda la vida</p>
+                    <p class="wish-text">
+                        Seamos honestos: regalarme un cuchillo con filo quirúrgico es poner el <strong>arma homicida</strong> al alcance de tu mano el día que finalmente pierdas la paciencia conmigo. Al menos, si un día decides acabar con esto, tendrás la decencia de hacerlo de un corte limpio y bien balanceado, no con un cuchillo de mantequilla desafilado.
+                    </p>
+                    <p class="wish-text">
+                        Mientras tanto, recuerda el dato vital: tengo <strong>alergia a la profilina</strong>. Cualquier vegetal o fruta es básicamente un intento de asesinato por shock anafiláctico. Así que este acero no tocará jamás nada verde: nació exclusivamente para carne, chuletones, jamón y mantenerme vivo frente a la conspiración del reino vegetal.
+                    </p>
+
+                    <!-- Promesa interactiva -->
+                    <div class="widget-box">
+                        <div class="widget-header">
+                            <span>Pacto de Acero y No Agresión</span>
+                            <span id="promise-badge" class="badge-status">Pendiente</span>
+                        </div>
+                        <p id="promise-text" style="font-size: 0.83rem; color: #dbe2f3; font-style: italic; margin-bottom: 0.75rem;">
+                            “Juro usarlo únicamente para carne, costillas y buen jamón… y prometo no dejarte motivos lo bastante graves como para que lo estrenes conmigo.”
+                        </p>
+                        <button id="promise-btn" class="sub-btn center" type="button">
+                            <span>✍️ Firmar el pacto de sangre</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <button id="knife-toggle" class="sub-btn" type="button">
+                        <span>⚠️ Protocolo de bioseguridad y escena</span>
+                        <span id="knife-arrow">▾</span>
+                    </button>
+                    <div id="knife-panel" class="collapse-panel">
+                        Prohibido acercarlo a cualquier cosa que haya crecido en un árbol o en la tierra. El incumplimiento activa el protocolo de anafilaxia o el divorcio emocional inmediato.
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- 4. AUDITORÍA DE MÉRITOS 2026 -->
+        <div class="section-heading">
+            <span class="line"></span>
+            <h2 class="serif">Auditoría de Supervivencia <span class="gold-text">2026</span></h2>
+            <span class="line right"></span>
+        </div>
+
+        <section class="glass-card audit-card section-block">
+            <div class="audit-header">
+                <div>
+                    <h3 class="serif" style="font-size: 1.35rem; margin-bottom: 0.2rem;">¿Merece seguir respirando (y recibir regalos)?</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">Marca con frialdad… la piedad también puntúa.</p>
+                </div>
+                <div class="audit-score-wrap">
+                    <span class="audit-score-label">Veredicto Real</span>
+                    <span id="audit-score" class="serif gold-text audit-score">0%</span>
+                </div>
             </div>
-            <canvas id="scratch-canvas"></canvas>
-          </div>
-        </div>
 
-        <!-- Pie de Certificado -->
-        <div class="mt-5 pt-3 border-t border-amber-800/20 flex items-center justify-between text-[10px] font-cinzel text-amber-900/80">
-          <span>EXPEDIENTE REAL: #PAULA-05ENE</span>
-          <span>SELLO DE ORIENTE</span>
-        </div>
-      </div>
-    </article>
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="verdict-line" class="verdict-line">Carbón y eutanasia emocional… revisa la lista.</p>
 
-    <!-- Acciones Limpias bajo el Pergamino (Sin referencias a WhatsApp) -->
-    <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-      <button id="download-cert-btn" type="button" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-slate-950 font-cinzel font-extrabold text-xs tracking-wider shadow-lg shadow-amber-500/25 hover:brightness-110 active:scale-95 transition flex items-center gap-1.5">
-        <span>📜</span>
-        <span>Descargar Certificado Oficial</span>
-      </button>
+            <div class="checklist">
+                <label class="check-item">
+                    <input type="checkbox" class="merit-cb">
+                    <span class="check-box">✓</span>
+                    <span class="check-text">Haber sobrevivido otro año juntos sin que ninguno termine en urgencias ni en comisaría.</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" class="merit-cb">
+                    <span class="check-box">✓</span>
+                    <span class="check-text">No haberme envenenado la comida con algo lleno de profilina (al menos, no con éxito).</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" class="merit-cb">
+                    <span class="check-box">✓</span>
+                    <span class="check-text">Seguir tolerando mis peores versiones sin haberme vendido como donante de órganos en el mercado negro.</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" class="merit-cb">
+                    <span class="check-box">✓</span>
+                    <span class="check-text">No haber terminado estrellado contra un camión por exceso de confianza o falta de mantenimiento.</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox" class="merit-cb">
+                    <span class="check-box">✓</span>
+                    <span class="check-text">Admitir sin rodeos que me aguantas más de lo que cualquier ser humano debería aguantar por contrato.</span>
+                </label>
+            </div>
+        </section>
 
-      <button id="sparkle-burst-btn" type="button" class="px-4 py-2.5 rounded-full bg-slate-900/85 border border-amber-400/50 text-amber-200 font-cinzel text-xs tracking-wider shadow-lg hover:bg-slate-800 active:scale-95 transition flex items-center gap-1.5">
-        <span>✨</span>
-        <span>Lanzar Magia</span>
-      </button>
+        <!-- 5. VOTACIÓN REAL -->
+        <section class="glass-card vote-card section-block">
+            <h2 class="serif vote-title">¿Me concedes otro año de <span class="gold-text">vida (y estos dos deseos)</span>?</h2>
+            <p class="vote-sub">
+                La decisión es tuya. (Aunque el botón del carbón tiene tanto miedo de tu ira como yo).
+            </p>
+            <div class="vote-actions">
+                <button id="approve-btn" class="btn-approve" type="button">
+                    👑 Aprobar y perdonarme la vida
+                </button>
+                <button id="coal-btn" class="btn-coal" type="button">
+                    Carbón (y funeraria)
+                </button>
+            </div>
+        </section>
 
-      <button id="replay-envelope-btn" type="button" class="px-4 py-2.5 rounded-full bg-slate-900/85 border border-amber-400/50 text-amber-200 font-cinzel text-xs tracking-wider shadow-lg hover:bg-slate-800 active:scale-95 transition flex items-center gap-1.5">
-        <span>✉️</span>
-        <span>Ver Sobre</span>
-      </button>
-    </div>
-  </section>
+        <!-- 6. EL CLÍMAX EMOTIVO -->
+        <section id="emotional-climax">
+            <article class="letter-sheet">
+                <p class="climax-eyebrow">Sin sarcasmo · Sin defensa · Solo verdad</p>
+                <h2 class="serif climax-title gold-text">Ahora sí, sin una sola broma...</h2>
 
-  <!-- ======================================================================= -->
-  <!-- MODO CREADOR OCULTO (SOLO ACCESIBLE VÍA ?edit=1 O TRIPLE TOQUE ARRIBA)  -->
-  <!-- ======================================================================= -->
-  <div id="creator-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-amber-400/50 p-5 sm:p-6 shadow-2xl text-slate-100 relative my-auto">
-      <button id="close-creator-btn" type="button" aria-label="Cerrar panel" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-amber-300 flex items-center justify-center hover:bg-slate-700">
-        ✕
-      </button>
+                <div class="climax-body">
+                    <p>
+                        Si llegaste hasta aquí, déjame bajar todas las armas, apagar el cinismo y hablarte de frente, sin escudos y sin miedo. Porque después de reírnos de lo peor, te mereces escuchar lo más real que llevo dentro.
+                    </p>
+                    <p>
+                        Gracias. De verdad, gracias por ser <strong>mi casa, mi refugio y el único lugar al que quiero volver</strong> cuando todo afuera se siente demasiado pesado. Incluso en los días en que ni yo mismo me aguanto, en los momentos más oscuros y ruidosos, tú seguiste ahí, sosteniéndome con una paciencia y una entrega que todavía no sé cómo agradecerte.
+                    </p>
+                    <p>
+                        Hoy te pido perdón con total honestidad, sin excusas y sin intentar justificar nada. <strong>Perdón por todo lo malo.</strong> Perdón por cada vez que te fallé, por cada palabra torpe, por el orgullo absurdo y por el mal humor que nunca tuviste por qué cargar. Perdón por los momentos en que no estuve presente como merecías, por las veces que te hice sentir sola o que hice más difícil lo que debería haber sido cuidado y calma.
+                    </p>
+                    <p>
+                        Me duele de verdad pensar en el peso que te hice llevar por mis errores. Eres una mujer inmensa, leal y hermosa por dentro y por fuera, y reconozco que muchas veces no estuve a la altura de lo que me das. No soy perfecto —lo sabes mejor que nadie—, pero mi promesa más real no está en ningún papel: está en aprender, en escucharte de verdad, en cuidarte mejor y en no volver a herirte en lo que importa.
+                    </p>
+                    <p>
+                        Olvídate por un momento de la moto, del cuchillo y de todas mis ironías. La única verdad irrefutable de mi vida es que <strong>el regalo más grande que voy a tener jamás ya está a mi lado y eres tú</strong>. No hay motor, no hay acero ni nada en este mundo que valga lo que vale despertarme y saber que te amo y que te tengo en mi vida.
+                    </p>
+                    <p>
+                        Te amo con todo lo que soy. Quiero seguir eligiéndote en los días fáciles y, sobre todo, en los difíciles. Quiero proteger lo nuestro, verte tranquila y devolverle a tu vida todo el bien que tú le das a la mía simplemente por existir.
+                    </p>
+                </div>
 
-      <div class="text-center mb-4">
-        <span class="text-xl">👑</span>
-        <h3 class="font-cinzel text-base sm:text-lg font-bold gold-foil mt-1">
-          Personalizar Sorpresa para Paula
-        </h3>
-        <p class="text-xs text-slate-300 mt-1">
-          Ajusta el mensaje o la pista secreta y copia el enlace personalizado para compartirlo.
-        </p>
-      </div>
+                <div class="climax-signature">
+                    <p class="serif">
+                        “Con todo lo que soy, con mis fallos, con mis ganas de mejorar y con todo mi amor… siempre tuyo. ❤️”
+                    </p>
+                    <div class="climax-buttons">
+                        <button id="love-btn" class="btn-love" type="button">
+                            Te amo ❤️
+                        </button>
+                        <button id="restart-btn" class="btn-restart" type="button">
+                            Secar la lágrima y volver al inicio
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </section>
 
-      <div class="space-y-3.5 text-left">
-        <div>
-          <label for="input-name" class="block text-[11px] font-cinzel uppercase tracking-wider text-amber-300 mb-1">
-            Destinataria
-          </label>
-          <input id="input-name" type="text" value="Paula" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-sm focus:outline-none focus:border-amber-300" />
-        </div>
+        <footer>
+            Hecho sin anestesia y con todo el corazón para ti · Feliz Noche de Reyes
+        </footer>
+    </main>
 
-        <div>
-          <label for="input-clue" class="block text-[11px] font-cinzel uppercase tracking-wider text-amber-300 mb-1">
-            Pista secreta del regalo (tarjeta raspable)
-          </label>
-          <input id="input-clue" type="text" value="✨ Una experiencia inolvidable hecha a tu medida y llena de amor ✨" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-sm focus:outline-none focus:border-amber-300" />
-        </div>
+    <script>
+        /* =====================================================
+           1. CIELO ESTRELLADO + ESTRELLAS FUGACES (CANVAS)
+           ===================================================== */
+        const skyCanvas = document.getElementById('sky-canvas');
+        const skyCtx = skyCanvas.getContext('2d');
+        let skyW = 0, skyH = 0;
+        let stars = [];
+        let shootingStars = [];
 
-        <div>
-          <label for="input-custom-note" class="block text-[11px] font-cinzel uppercase tracking-wider text-amber-300 mb-1">
-            Párrafo final personalizado
-          </label>
-          <textarea id="input-custom-note" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-amber-400/40 text-amber-100 text-sm focus:outline-none focus:border-amber-300">Nunca pierdas esa luz tan única que tienes, Paula. Sigue creyendo siempre en la magia.</textarea>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-          <button id="apply-changes-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-600 text-slate-950 font-cinzel font-bold text-xs tracking-wider shadow-md hover:brightness-110 active:scale-95 transition">
-            Aplicar Vista Previa
-          </button>
-
-          <button id="copy-link-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 border border-amber-400/50 hover:bg-slate-700 text-amber-200 font-cinzel font-bold text-xs tracking-wider shadow-md active:scale-95 transition flex items-center justify-center gap-1.5">
-            <span>🔗</span>
-            <span>Copiar enlace personalizado</span>
-          </button>
-        </div>
-
-        <p id="creator-feedback" class="text-center text-xs text-emerald-300 font-medium min-h-[1.25rem]"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notificación Toast Flotante -->
-  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/95 border border-amber-400/60 text-amber-200 text-xs font-cinzel tracking-wider shadow-2xl pointer-events-none transition-opacity duration-300 opacity-0 text-center max-w-[90vw]"></div>
-
-  <script>
-    /**
-     * ============================================================================
-     * CORREO REAL DE ORIENTE — EXPERIENCIA CINEMATOGRÁFICA PARA PAULA
-     * ============================================================================
-     */
-    (function () {
-      // Configuración oficial por defecto fijada para Paula
-      const state = {
-        recipient: 'Paula',
-        clue: '✨ Una experiencia inolvidable hecha a tu medida y llena de amor ✨',
-        closingNote: 'Nunca pierdas esa luz tan única que tienes, Paula. Sigue creyendo siempre en la magia.',
-        kingNotes: {
-          melchor: '«Paula, la luz con la que iluminas a quienes te quieren brilla tanto como nuestra Estrella Guía.» — Melchor',
-          gaspar: '«Hemos guardado tus deseos con mimo en el cofre real; tu corazón generoso merece lo mejor.» — Gaspar',
-          baltasar: '«Nuestros camellos ya llevan rumbo a tu hogar con una sorpresa pensada especialmente para ti, Paula.» — Baltasar'
-        },
-        envelopeOpened: false,
-        scratchRevealed: false
-      };
-
-      // Referencias DOM principales
-      const phaseRadar = document.getElementById('phase-radar');
-      const radarBlip = document.getElementById('radar-blip');
-      const radarStatusTitle = document.getElementById('radar-status-title');
-      const radarCoords = document.getElementById('radar-coords');
-      const enterEnvelopeBtn = document.getElementById('enter-envelope-btn');
-
-      const phaseEnvelope = document.getElementById('phase-envelope');
-      const royalEnvelope = document.getElementById('royal-envelope');
-      const waxSealBtn = document.getElementById('wax-seal-btn');
-      const sealProgressCircle = document.getElementById('seal-progress-circle');
-      const envelopeRecipientLabel = document.getElementById('envelope-recipient-label');
-
-      const phaseLetter = document.getElementById('phase-letter');
-      const letterRecipientName = document.getElementById('letter-recipient-name');
-      const para4 = document.getElementById('para-4');
-      const officialStamp = document.getElementById('official-stamp');
-      const kingNoteText = document.getElementById('king-note-text');
-      const secretClueDisplay = document.getElementById('secret-clue-display');
-
-      const downloadCertBtn = document.getElementById('download-cert-btn');
-      const sparkleBurstBtn = document.getElementById('sparkle-burst-btn');
-      const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
-
-      // Audio
-      const audioToggleBtn = document.getElementById('audio-toggle-btn');
-      const audioIcon = document.getElementById('audio-icon');
-      const audioLabel = document.getElementById('audio-label');
-
-      // Modo Creador Oculto
-      const secretCreatorTrigger = document.getElementById('secret-creator-trigger');
-      const creatorModal = document.getElementById('creator-modal');
-      const closeCreatorBtn = document.getElementById('close-creator-btn');
-      const inputName = document.getElementById('input-name');
-      const inputClue = document.getElementById('input-clue');
-      const inputCustomNote = document.getElementById('input-custom-note');
-      const applyChangesBtn = document.getElementById('apply-changes-btn');
-      const copyLinkBtn = document.getElementById('copy-link-btn');
-      const creatorFeedback = document.getElementById('creator-feedback');
-      const toastBanner = document.getElementById('toast-banner');
-
-      function showToast(msg) {
-        toastBanner.textContent = msg;
-        toastBanner.classList.remove('opacity-0');
-        toastBanner.classList.add('opacity-100');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => {
-          toastBanner.classList.remove('opacity-100');
-          toastBanner.classList.add('opacity-0');
-        }, 3000);
-      }
-
-      /**
-       * Sincroniza los datos activos en todas las vistas
-       */
-      function syncStateToUI() {
-        const name = state.recipient.trim() || 'Paula';
-        state.recipient = name;
-        envelopeRecipientLabel.textContent = `Para ${name}`;
-        letterRecipientName.textContent = name;
-        secretClueDisplay.textContent = state.clue;
-        para4.textContent = state.closingNote;
-        document.title = `Correo Real de Oriente — Para ${name} ✨`;
-      }
-
-      /**
-       * Lee parámetros URL si existen (?edit=1 o datos codificados en ?d=...)
-       */
-      function initFromUrl() {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          const encoded = params.get('d');
-          if (encoded) {
-            const jsonStr = decodeURIComponent(escape(atob(encoded)));
-            const parsed = JSON.parse(jsonStr);
-            if (parsed.n) state.recipient = parsed.n;
-            if (parsed.c) state.clue = parsed.c;
-            if (parsed.m) state.closingNote = parsed.m;
-          } else if (params.get('para')) {
-            state.recipient = params.get('para');
-          }
-
-          syncStateToUI();
-
-          if (params.get('edit') === '1') {
-            openCreatorModal();
-          }
-        } catch (e) {
-          syncStateToUI();
-        }
-      }
-
-      /**
-       * ========================================================================
-       * PAISAJE NOCTURNO VIVO EN CANVAS 2D (ESTRELLAS, ESTRELLA GUÍA Y CARAVANA)
-       * ========================================================================
-       */
-      const skyCanvas = document.getElementById('night-sky-canvas');
-      const ctx = skyCanvas.getContext('2d');
-      let W = 0, H = 0;
-      let stars = [];
-      let shootingStars = [];
-      let magicParticles = [];
-      let caravanX = -120;
-
-      function resizeSky() {
-        W = skyCanvas.width = window.innerWidth;
-        H = skyCanvas.height = window.innerHeight;
-        const count = Math.min(160, Math.floor((W * H) / 6500));
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * W,
-          y: Math.random() * (H * 0.82),
-          r: Math.random() * 1.7 + 0.35,
-          a: Math.random(),
-          da: (Math.random() * 0.014 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
-          gold: Math.random() > 0.6
-        }));
-      }
-
-      function spawnBurst(x = W / 2, y = H / 2, count = 90) {
-        const palette = ['#fef08a', '#facc15', '#d4af37', '#ffffff', '#fde68a', '#f59e0b'];
-        for (let i = 0; i < count; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = Math.random() * 6.5 + 1.5;
-          magicParticles.push({
-            x, y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 2,
-            size: Math.random() * 4.2 + 1.8,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            alpha: 1,
-            decay: Math.random() * 0.013 + 0.007,
-            rot: Math.random() * Math.PI * 2,
-            vrot: (Math.random() - 0.5) * 0.14
-          });
-        }
-      }
-
-      // Dibuja una silueta estilizada de camello + Rey Mago sobre las dunas
-      function drawCamelSilhouette(x, y, scale) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(scale, scale);
-        ctx.fillStyle = '#030714';
-        ctx.beginPath();
-        // Cuerpo y joroba
-        ctx.moveTo(-16, 0);
-        ctx.lineTo(-14, -12);
-        ctx.quadraticCurveTo(-6, -24, 2, -13);
-        ctx.lineTo(10, -13);
-        ctx.lineTo(14, -22);
-        ctx.lineTo(18, -21);
-        ctx.lineTo(15, -10);
-        ctx.lineTo(14, 0);
-        ctx.lineTo(11, 0);
-        ctx.lineTo(10, -8);
-        ctx.lineTo(-9, -8);
-        ctx.lineTo(-11, 0);
-        ctx.closePath();
-        ctx.fill();
-        // Silueta del Rey Mago con corona
-        ctx.beginPath();
-        ctx.arc(-3, -25, 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function renderSky() {
-        // Fondo degradado nocturno real
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-        bgGrad.addColorStop(0, '#020511');
-        bgGrad.addColorStop(0.55, '#081433');
-        bgGrad.addColorStop(1, '#0d1d42');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Resplandor de la Estrella Guía en la parte superior derecha
-        const starX = W * 0.78;
-        const starY = H * 0.14;
-        const beamGrad = ctx.createRadialGradient(starX, starY, 2, starX, starY, Math.max(W, H) * 0.45);
-        beamGrad.addColorStop(0, 'rgba(254, 240, 138, 0.24)');
-        beamGrad.addColorStop(0.35, 'rgba(212, 175, 55, 0.06)');
-        beamGrad.addColorStop(1, 'rgba(2, 5, 17, 0)');
-        ctx.fillStyle = beamGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Estrellas parpadeantes
-        for (const s of stars) {
-          s.a += s.da;
-          if (s.a > 1) { s.a = 1; s.da *= -1; }
-          if (s.a < 0.15) { s.a = 0.15; s.da *= -1; }
-          ctx.globalAlpha = s.a;
-          ctx.fillStyle = s.gold ? '#fde047' : '#e2e8f0';
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        // Estrellas fugaces ocasionales
-        if (Math.random() < 0.006 && shootingStars.length < 2) {
-          shootingStars.push({
-            x: Math.random() * W * 0.75,
-            y: Math.random() * H * 0.3,
-            vx: Math.random() * 6 + 5,
-            vy: Math.random() * 2.5 + 1.8,
-            life: 1
-          });
-        }
-        for (let i = shootingStars.length - 1; i >= 0; i--) {
-          const ss = shootingStars[i];
-          ss.x += ss.vx;
-          ss.y += ss.vy;
-          ss.life -= 0.022;
-          if (ss.life <= 0) { shootingStars.splice(i, 1); continue; }
-          const g = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 8, ss.y - ss.vy * 8);
-          g.addColorStop(0, `rgba(254, 240, 138, ${ss.life})`);
-          g.addColorStop(1, 'rgba(254, 240, 138, 0)');
-          ctx.strokeStyle = g;
-          ctx.lineWidth = 1.8;
-          ctx.beginPath();
-          ctx.moveTo(ss.x, ss.y);
-          ctx.lineTo(ss.x - ss.vx * 8, ss.y - ss.vy * 8);
-          ctx.stroke();
+        function resizeSky() {
+            skyW = skyCanvas.width = window.innerWidth;
+            skyH = skyCanvas.height = window.innerHeight;
+            stars = [];
+            const count = Math.min(Math.floor((skyW * skyH) / 7500), 170);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * skyW,
+                    y: Math.random() * skyH,
+                    r: Math.random() * 1.6 + 0.3,
+                    baseAlpha: Math.random() * 0.65 + 0.2,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.02 + 0.008,
+                    gold: Math.random() > 0.72
+                });
+            }
         }
 
-        // Dunas del desierto en el horizonte inferior
-        ctx.fillStyle = '#04091a';
-        ctx.beginPath();
-        ctx.moveTo(0, H);
-        ctx.lineTo(0, H - 55);
-        ctx.quadraticCurveTo(W * 0.3, H - 88, W * 0.62, H - 52);
-        ctx.quadraticCurveTo(W * 0.85, H - 30, W, H - 62);
-        ctx.lineTo(W, H);
-        ctx.closePath();
-        ctx.fill();
-
-        // Caravana de los Reyes Magos avanzando suavemente por el horizonte
-        caravanX += 0.22;
-        if (caravanX > W + 140) caravanX = -140;
-        const baseY = H - 48;
-        drawCamelSilhouette(caravanX, baseY, 0.85);
-        drawCamelSilhouette(caravanX - 42, baseY + 3, 0.8);
-        drawCamelSilhouette(caravanX - 82, baseY + 1, 0.78);
-
-        // Partículas mágicas doradas
-        for (let i = magicParticles.length - 1; i >= 0; i--) {
-          const p = magicParticles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.06;
-          p.vx *= 0.985;
-          p.rot += p.vrot;
-          p.alpha -= p.decay;
-          if (p.alpha <= 0) { magicParticles.splice(i, 1); continue; }
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-          ctx.restore();
+        function spawnShootingStar() {
+            shootingStars.push({
+                x: Math.random() * skyW * 0.85,
+                y: Math.random() * skyH * 0.38,
+                len: Math.random() * 90 + 60,
+                vx: Math.random() * 7 + 8,
+                vy: Math.random() * 3.5 + 3.2,
+                life: 1
+            });
         }
 
-        requestAnimationFrame(renderSky);
-      }
+        function animateSky() {
+            skyCtx.clearRect(0, 0, skyW, skyH);
 
-      window.addEventListener('resize', resizeSky);
-      resizeSky();
-      renderSky();
+            // Estrellas fijas parpadeando
+            for (const s of stars) {
+                s.phase += s.speed;
+                const alpha = Math.max(0.1, s.baseAlpha + Math.sin(s.phase) * 0.28);
+                skyCtx.beginPath();
+                skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                skyCtx.fillStyle = s.gold
+                    ? `rgba(245, 200, 75, ${alpha})`
+                    : `rgba(232, 236, 245, ${alpha})`;
+                skyCtx.fill();
+            }
 
-      /**
-       * ========================================================================
-       * SINTETIZADOR DE AUDIO MÁGICO (WEB AUDIO API)
-       * ========================================================================
-       */
-      let audioCtx = null;
-      let musicActive = false;
-      let noteTimer = null;
-      let stepIdx = 0;
+            // Estrellas fugaces ocasionales
+            if (Math.random() < 0.004 && shootingStars.length < 2) {
+                spawnShootingStar();
+            }
 
-      const royalMelody = [
-        { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.28 }, { f: 392.00, d: 0.45 }, { f: 329.63, d: 0.85 },
-        { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.28 }, { f: 392.00, d: 0.45 }, { f: 329.63, d: 0.85 },
-        { f: 587.33, d: 0.55 }, { f: 587.33, d: 0.28 }, { f: 493.88, d: 0.85 },
-        { f: 523.25, d: 0.55 }, { f: 523.25, d: 0.28 }, { f: 392.00, d: 0.85 }
-      ];
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                const grad = skyCtx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.42);
+                grad.addColorStop(0, `rgba(252, 226, 140, ${st.life})`);
+                grad.addColorStop(1, 'rgba(252, 226, 140, 0)');
+                skyCtx.strokeStyle = grad;
+                skyCtx.lineWidth = 2;
+                skyCtx.beginPath();
+                skyCtx.moveTo(st.x, st.y);
+                skyCtx.lineTo(st.x - st.len, st.y - st.len * 0.42);
+                skyCtx.stroke();
 
-      function playCrystalTone(freq, dur = 0.5, vol = 0.055) {
-        try {
-          if (!audioCtx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AC();
-          }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(vol, now + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.6);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + dur * 1.65);
-        } catch (e) {}
-      }
+                st.x += st.vx;
+                st.y += st.vy;
+                st.life -= 0.018;
+                if (st.life <= 0) shootingStars.splice(i, 1);
+            }
 
-      function loopMelody() {
-        if (!musicActive) return;
-        const n = royalMelody[stepIdx % royalMelody.length];
-        playCrystalTone(n.f, n.d, 0.05);
-        stepIdx++;
-        noteTimer = setTimeout(loopMelody, n.d * 1000);
-      }
-
-      function setMusic(enable) {
-        musicActive = enable;
-        if (musicActive) {
-          audioIcon.textContent = '🎵';
-          audioLabel.textContent = 'Sonando';
-          clearTimeout(noteTimer);
-          loopMelody();
-        } else {
-          audioIcon.textContent = '🔇';
-          audioLabel.textContent = 'Melodía Real';
-          clearTimeout(noteTimer);
+            requestAnimationFrame(animateSky);
         }
-      }
 
-      audioToggleBtn.addEventListener('click', () => setMusic(!musicActive));
+        /* =====================================================
+           2. EFECTOS: CONFETI DORADO Y LLUVIA DE CORAZONES
+           ===================================================== */
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let fxW = 0, fxH = 0;
+        let particles = [];
 
-      /**
-       * ========================================================================
-       * SECUENCIA FASE 1: RADAR ASTRAL INTERCEPTANDO LA CARTA DE PAULA
-       * ========================================================================
-       */
-      function runRadarSequence() {
-        setTimeout(() => {
-          radarBlip.classList.remove('opacity-0');
-          radarStatusTitle.textContent = `¡Carta de ${state.recipient} Localizada!`;
-          radarCoords.textContent = 'DESTINO VERIFICADO • BUZÓN REAL DE ORIENTE';
-          enterEnvelopeBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
-        }, 1800);
-      }
-
-      enterEnvelopeBtn.addEventListener('click', () => {
-        setMusic(true);
-        playCrystalTone(523.25, 0.4, 0.07);
-        phaseRadar.classList.add('opacity-0');
-        setTimeout(() => {
-          phaseRadar.classList.add('hidden');
-          phaseEnvelope.classList.remove('hidden');
-          phaseEnvelope.classList.add('flex');
-          void phaseEnvelope.offsetWidth;
-          phaseEnvelope.classList.remove('opacity-0');
-        }, 550);
-      });
-
-      /**
-       * ========================================================================
-       * SECUENCIA FASE 2: MANTENER PULSADO EL SELLO DE LACRE PARA ABRIR
-       * ========================================================================
-       */
-      const CIRCUMFERENCE = 2 * Math.PI * 42; // 263.89
-      let holdProgress = 0;
-      let holdRaf = null;
-      let isHolding = false;
-
-      function updateSealRing() {
-        const offset = CIRCUMFERENCE - (holdProgress / 100) * CIRCUMFERENCE;
-        sealProgressCircle.style.strokeDashoffset = offset;
-      }
-
-      function tickHold() {
-        if (!isHolding || state.envelopeOpened) return;
-        holdProgress = Math.min(100, holdProgress + 2.4);
-        updateSealRing();
-
-        if (holdProgress >= 100) {
-          isHolding = false;
-          triggerEnvelopeOpen();
-          return;
+        function resizeFx() {
+            fxW = fxCanvas.width = window.innerWidth;
+            fxH = fxCanvas.height = window.innerHeight;
         }
-        holdRaf = requestAnimationFrame(tickHold);
-      }
 
-      function startHold(e) {
-        if (state.envelopeOpened) return;
-        e.preventDefault();
-        isHolding = true;
-        waxSealBtn.classList.add('pressing');
-        if (navigator.vibrate) navigator.vibrate(25);
-        playCrystalTone(440, 0.25, 0.04);
-        cancelAnimationFrame(holdRaf);
-        holdRaf = requestAnimationFrame(tickHold);
-      }
+        function launchConfetti(count = 95) {
+            const colors = ['#f5c84b', '#d4a017', '#fce28c', '#ffffff', '#b8324a'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.random() * Math.PI) + Math.PI;
+                const speed = Math.random() * 9 + 4;
+                particles.push({
+                    type: 'confetti',
+                    x: fxW * (0.3 + Math.random() * 0.4),
+                    y: fxH * 0.52,
+                    vx: Math.cos(angle) * speed * (Math.random() * 0.9 + 0.5),
+                    vy: (Math.random() * -11) - 4,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.25,
+                    gravity: 0.22,
+                    life: 1
+                });
+            }
+        }
 
-      function stopHold() {
-        if (state.envelopeOpened) return;
-        isHolding = false;
-        waxSealBtn.classList.remove('pressing');
-        cancelAnimationFrame(holdRaf);
-        // Retroceso suave si suelta antes de completar
-        const decay = () => {
-          if (isHolding || holdProgress <= 0) return;
-          holdProgress = Math.max(0, holdProgress - 4);
-          updateSealRing();
-          requestAnimationFrame(decay);
-        };
-        requestAnimationFrame(decay);
-      }
+        function launchHeartsAndStars(count = 45) {
+            const symbols = ['❤️', '✨', '💛', '⭐'];
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    type: 'emoji',
+                    emoji: symbols[Math.floor(Math.random() * symbols.length)],
+                    x: Math.random() * fxW,
+                    y: fxH + Math.random() * 80,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: -(Math.random() * 2.6 + 1.8),
+                    size: Math.random() * 14 + 14,
+                    life: 1,
+                    fade: Math.random() * 0.005 + 0.004
+                });
+            }
+        }
 
-      waxSealBtn.addEventListener('pointerdown', startHold);
-      window.addEventListener('pointerup', stopHold);
-      window.addEventListener('pointercancel', stopHold);
+        function animateFx() {
+            fxCtx.clearRect(0, 0, fxW, fxH);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                if (p.type === 'confetti') {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.rot += p.vRot;
+                    p.life -= 0.008;
+                    if (p.life <= 0 || p.y > fxH + 20) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.save();
+                    fxCtx.translate(p.x, p.y);
+                    fxCtx.rotate(p.rot);
+                    fxCtx.globalAlpha = Math.max(0, p.life);
+                    fxCtx.fillStyle = p.color;
+                    fxCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                    fxCtx.restore();
+                } else {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= p.fade;
+                    if (p.life <= 0 || p.y < -40) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    fxCtx.save();
+                    fxCtx.globalAlpha = Math.max(0, p.life);
+                    fxCtx.font = `${p.size}px serif`;
+                    fxCtx.fillText(p.emoji, p.x, p.y);
+                    fxCtx.restore();
+                }
+            }
+            requestAnimationFrame(animateFx);
+        }
 
-      function triggerEnvelopeOpen() {
-        if (state.envelopeOpened) return;
-        state.envelopeOpened = true;
-        if (navigator.vibrate) navigator.vibrate([40, 30, 80]);
-
-        // Acorde cristalino de apertura
-        playCrystalTone(523.25, 0.6, 0.07);
-        setTimeout(() => playCrystalTone(659.25, 0.7, 0.07), 110);
-        setTimeout(() => playCrystalTone(783.99, 0.9, 0.08), 220);
-
-        royalEnvelope.classList.add('opened');
-        const rect = royalEnvelope.getBoundingClientRect();
-        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 130);
-
-        setTimeout(() => {
-          phaseEnvelope.classList.add('opacity-0');
-        }, 550);
-
-        setTimeout(() => {
-          phaseEnvelope.classList.add('hidden');
-          phaseEnvelope.classList.remove('flex');
-          phaseLetter.classList.remove('hidden');
-          void phaseLetter.offsetWidth;
-          phaseLetter.classList.add('visible');
-          revealParchmentSequence();
-        }, 1050);
-      }
-
-      /**
-       * ========================================================================
-       * FASE 3: REVELACIÓN DEL PERGAMINO, TARJETAS REYES Y RASPABLE DORADO
-       * ========================================================================
-       */
-      function revealParchmentSequence() {
-        initScratchCard();
-
-        setTimeout(() => {
-          officialStamp.classList.add('stamped');
-          playCrystalTone(329.63, 0.25, 0.06);
-        }, 350);
-
-        const paragraphs = document.querySelectorAll('.letter-paragraph');
-        paragraphs.forEach((p, idx) => {
-          setTimeout(() => {
-            p.classList.add('revealed');
-          }, 550 + idx * 380);
+        window.addEventListener('resize', () => {
+            resizeSky();
+            resizeFx();
         });
-      }
+        resizeSky();
+        resizeFx();
+        animateSky();
+        animateFx();
 
-      // Tarjetas interactivas de Melchor, Gaspar y Baltasar
-      document.querySelectorAll('.king-card-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const king = btn.getAttribute('data-king');
-          const msg = state.kingNotes[king].replace(/Paula/g, state.recipient);
-          kingNoteText.textContent = msg;
-          playCrystalTone(587.33, 0.35, 0.05);
-          const r = btn.getBoundingClientRect();
-          spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 24);
+        /* =====================================================
+           3. ABRIR EL SOBRE
+           ===================================================== */
+        const envelopeScreen = document.getElementById('envelope-screen');
+        const letterMain = document.getElementById('letter-main');
+        const openBtn = document.getElementById('open-btn');
+
+        openBtn.addEventListener('click', () => {
+            launchConfetti(110);
+            envelopeScreen.classList.add('hidden-screen');
+            letterMain.style.display = 'block';
+            requestAnimationFrame(() => {
+                letterMain.classList.add('visible');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
         });
-      });
 
-      // Tarjeta Raspable (Scratch-Off)
-      function initScratchCard() {
-        const scCanvas = document.getElementById('scratch-canvas');
-        const sctx = scCanvas.getContext('2d');
-        const box = scCanvas.parentElement.getBoundingClientRect();
-        scCanvas.width = box.width || 320;
-        scCanvas.height = box.height || 86;
+        /* =====================================================
+           4. DESEO 1: SLIDER DE RIESGO Y DESPLEGABLE
+           ===================================================== */
+        const riskSlider = document.getElementById('risk-slider');
+        const riskLabel = document.getElementById('risk-label');
+        const riskCaption = document.getElementById('risk-caption');
 
-        // Capa metálica dorada
-        const grad = sctx.createLinearGradient(0, 0, scCanvas.width, scCanvas.height);
-        grad.addColorStop(0, '#b45309');
-        grad.addColorStop(0.35, '#eab308');
-        grad.addColorStop(0.65, '#fde047');
-        grad.addColorStop(1, '#92400e');
-        sctx.fillStyle = grad;
-        sctx.fillRect(0, 0, scCanvas.width, scCanvas.height);
+        function updateRisk(val) {
+            const v = Number(val);
+            riskLabel.textContent = `${v}%`;
+            if (v <= 25) {
+                riskLabel.style.color = '#34d399';
+                riskCaption.textContent = '“Revisión oficial hecha: todavía no hay que llamar al seguro de vida ni elegir traje.”';
+            } else if (v <= 55) {
+                riskLabel.style.color = '#f5c84b';
+                riskCaption.textContent = '“Suena un golpe metálico raro en el motor... pero si acelero más fuerte dejo de escucharlo.”';
+            } else if (v <= 80) {
+                riskLabel.style.color = '#fb923c';
+                riskCaption.textContent = '“Nivel de negligencia alto: empieza a ensayar la cara de sorpresa para la llamada del hospital.”';
+            } else {
+                riskLabel.style.color = '#f87171';
+                riskCaption.textContent = '“Donante de órganos en camino: espero que al menos te guste el color del ataúd.”';
+            }
+        }
+        riskSlider.addEventListener('input', (e) => updateRisk(e.target.value));
+        updateRisk(riskSlider.value);
 
-        sctx.fillStyle = '#451a03';
-        sctx.font = 'bold 13px Cinzel, serif';
-        sctx.textAlign = 'center';
-        sctx.textBaseline = 'middle';
-        sctx.fillText('✦ RASPA AQUÍ PARA VER TU PISTA REAL ✦', scCanvas.width / 2, scCanvas.height / 2);
+        const dealerToggle = document.getElementById('dealer-toggle');
+        const dealerPanel = document.getElementById('dealer-panel');
+        const dealerArrow = document.getElementById('dealer-arrow');
+        dealerToggle.addEventListener('click', () => {
+            const isOpen = dealerPanel.classList.toggle('open');
+            dealerArrow.textContent = isOpen ? '▴' : '▾';
+        });
 
-        let scratching = false;
-        let strokes = 0;
+        /* =====================================================
+           5. DESEO 2: PROMESA DEL CUCHILLO Y DESPLEGABLE
+           ===================================================== */
+        const promiseBtn = document.getElementById('promise-btn');
+        const promiseBadge = document.getElementById('promise-badge');
+        let signed = false;
 
-        function scratchAt(clientX, clientY) {
-          const rect = scCanvas.getBoundingClientRect();
-          const x = clientX - rect.left;
-          const y = clientY - rect.top;
-          sctx.globalCompositeOperation = 'destination-out';
-          sctx.beginPath();
-          sctx.arc(x, y, 22, 0, Math.PI * 2);
-          sctx.fill();
+        promiseBtn.addEventListener('click', () => {
+            signed = !signed;
+            if (signed) {
+                promiseBadge.textContent = 'Firmado ✔';
+                promiseBadge.classList.add('signed');
+                promiseBtn.innerHTML = '<span>✅ Pacto sellado (ahora guarda el arma)</span>';
+            } else {
+                promiseBadge.textContent = 'Pendiente';
+                promiseBadge.classList.remove('signed');
+                promiseBtn.innerHTML = '<span>✍️ Firmar el pacto de sangre</span>';
+            }
+        });
 
-          strokes++;
-          if (strokes > 28 && !state.scratchRevealed) {
-            state.scratchRevealed = true;
-            scCanvas.style.opacity = '0';
-            scCanvas.style.pointerEvents = 'none';
-            playCrystalTone(783.99, 0.5, 0.06);
-            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 45);
-          }
+        const knifeToggle = document.getElementById('knife-toggle');
+        const knifePanel = document.getElementById('knife-panel');
+        const knifeArrow = document.getElementById('knife-arrow');
+        knifeToggle.addEventListener('click', () => {
+            const isOpen = knifePanel.classList.toggle('open');
+            knifeArrow.textContent = isOpen ? '▴' : '▾';
+        });
+
+        /* =====================================================
+           6. AUDITORÍA DE MÉRITOS 2026
+           ===================================================== */
+        const meritCbs = document.querySelectorAll('.merit-cb');
+        const progressFill = document.getElementById('progress-fill');
+        const auditScore = document.getElementById('audit-score');
+        const verdictLine = document.getElementById('verdict-line');
+
+        function updateAudit() {
+            let checkedCount = 0;
+            meritCbs.forEach(cb => {
+                const parent = cb.closest('.check-item');
+                if (cb.checked) {
+                    checkedCount++;
+                    parent.classList.add('checked');
+                } else {
+                    parent.classList.remove('checked');
+                }
+            });
+
+            const pct = Math.round((checkedCount / meritCbs.length) * 100);
+            progressFill.style.width = `${pct}%`;
+            auditScore.textContent = `${pct}%`;
+
+            if (pct === 0) {
+                verdictLine.textContent = 'Carbón y eutanasia emocional… revisa la lista.';
+            } else if (pct <= 40) {
+                verdictLine.textContent = 'Pronóstico grave: apenas alcanza para un analgésico y una mala mirada.';
+            } else if (pct <= 60) {
+                verdictLine.textContent = 'Supervivencia mínima: te lo piensas entre salvarme o cobrar el seguro.';
+            } else if (pct <= 80) {
+                verdictLine.textContent = 'Sobrevivimos otro año: la Honda respira aliviada y el cuchillo sigue en su funda.';
+            } else {
+                verdictLine.textContent = '¡100%! Paciente indultado: revisión oficial, acero eterno y un abrazo que vale más que todo.';
+            }
         }
 
-        scCanvas.addEventListener('pointerdown', (e) => {
-          scratching = true;
-          scratchAt(e.clientX, e.clientY);
-        });
-        window.addEventListener('pointermove', (e) => {
-          if (scratching) scratchAt(e.clientX, e.clientY);
-        });
-        window.addEventListener('pointerup', () => { scratching = false; });
-      }
+        meritCbs.forEach(cb => cb.addEventListener('change', updateAudit));
 
-      /**
-       * ========================================================================
-       * GENERADOR DE CERTIFICADO OFICIAL EN ALTA RESOLUCIÓN PARA PAULA (PNG)
-       * ========================================================================
-       */
-      downloadCertBtn.addEventListener('click', () => {
-        const certCanvas = document.createElement('canvas');
-        certCanvas.width = 1080;
-        certCanvas.height = 1350;
-        const c = certCanvas.getContext('2d');
+        /* =====================================================
+           7. VOTACIÓN REAL: BOTÓN APROBAR Y CARBÓN HUIDIZO
+           ===================================================== */
+        const approveBtn = document.getElementById('approve-btn');
+        const coalBtn = document.getElementById('coal-btn');
+        const climaxSection = document.getElementById('emotional-climax');
 
-        // Fondo pergamino imperial
-        const bg = c.createLinearGradient(0, 0, 0, 1350);
-        bg.addColorStop(0, '#060d24');
-        bg.addColorStop(1, '#0d1b42');
-        c.fillStyle = bg;
-        c.fillRect(0, 0, 1080, 1350);
-
-        // Marco pergamino central
-        c.fillStyle = '#fcf5e5';
-        c.fillRect(70, 70, 940, 1210);
-
-        // Borde dorado doble
-        c.strokeStyle = '#d4af37';
-        c.lineWidth = 8;
-        c.strokeRect(86, 86, 908, 1178);
-        c.lineWidth = 2;
-        c.strokeRect(102, 102, 876, 1146);
-
-        // Textos del certificado
-        c.fillStyle = '#78350f';
-        c.font = 'bold 28px Cinzel, serif';
-        c.textAlign = 'center';
-        c.fillText('CORREO REAL DE ORIENTE', 540, 195);
-
-        c.fillStyle = '#92400e';
-        c.font = '20px Cinzel, serif';
-        c.fillText('PALACIO DE LAS ESTRELLAS • CERTIFICADO OFICIAL', 540, 238);
-
-        // Sello rojo verificado
-        c.strokeStyle = '#991b1b';
-        c.lineWidth = 4;
-        c.strokeRect(365, 275, 350, 48);
-        c.fillStyle = '#991b1b';
-        c.font = 'bold 20px Cinzel, serif';
-        c.fillText('CARTA RECIBIDA Y VERIFICADA', 540, 306);
-
-        // Nombre de Paula
-        c.fillStyle = '#451a03';
-        c.font = 'italic 76px Great Vibes, Georgia, serif';
-        c.fillText(`Querida ${state.recipient},`, 540, 430);
-
-        // Cuerpo resumido elegante
-        c.fillStyle = '#292524';
-        c.font = '32px Georgia, serif';
-        const lines = [
-          'Sus Majestades los Reyes Magos de Oriente',
-          'certifican que tu carta ha llegado con éxito',
-          'al Buzón Real guiada por la Estrella de Belén.',
-          '',
-          'Por tu bondad, tu sonrisa y tu corazón único,',
-          'nuestra caravana ya prepara una sorpresa',
-          'muy especial para la noche del 5 de enero.'
+        const coalTexts = [
+            '¿En serio me quieres muerto?',
+            'Cobarde, dale al dorado',
+            'El funeral sale más caro',
+            'Ese botón es negligencia'
         ];
-        lines.forEach((line, i) => {
-          c.fillText(line, 540, 525 + i * 54);
+        let coalMoves = 0;
+
+        function escapeCoal(e) {
+            if (e) e.preventDefault();
+            const dx = (Math.random() - 0.5) * 170;
+            const dy = (Math.random() - 0.5) * 90;
+            coalBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+            coalBtn.textContent = coalTexts[coalMoves % coalTexts.length];
+            coalMoves++;
+        }
+
+        coalBtn.addEventListener('mouseenter', escapeCoal);
+        coalBtn.addEventListener('touchstart', escapeCoal, { passive: false });
+        coalBtn.addEventListener('click', escapeCoal);
+
+        approveBtn.addEventListener('click', () => {
+            launchConfetti(130);
+            climaxSection.style.display = 'block';
+            requestAnimationFrame(() => {
+                climaxSection.classList.add('revealed');
+                setTimeout(() => {
+                    climaxSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 180);
+            });
         });
 
-        // Firmas reales
-        c.fillStyle = '#78350f';
-        c.font = 'italic 54px Great Vibes, Georgia, serif';
-        c.fillText('Melchor', 270, 1040);
-        c.fillText('Gaspar', 540, 1040);
-        c.fillText('Baltasar', 810, 1040);
+        /* =====================================================
+           8. CLÍMAX EMOTIVO: TE QUIERO Y REINICIAR
+           ===================================================== */
+        const loveBtn = document.getElementById('love-btn');
+        const restartBtn = document.getElementById('restart-btn');
 
-        c.font = 'bold 18px Cinzel, serif';
-        c.fillText('EXPEDIENTE REAL: #PAULA-05ENE', 540, 1175);
+        loveBtn.addEventListener('click', () => {
+            launchHeartsAndStars(50);
+        });
 
-        // Descarga automática
-        const link = document.createElement('a');
-        link.download = `Certificado_Reyes_Magos_${state.recipient}.png`;
-        link.href = certCanvas.toDataURL('image/png');
-        link.click();
-
-        showToast(`📜 Certificado Oficial de ${state.recipient} descargado`);
-        spawnBurst(W / 2, H / 2, 70);
-      });
-
-      sparkleBurstBtn.addEventListener('click', () => {
-        spawnBurst(W / 2, H * 0.42, 100);
-        playCrystalTone(659.25, 0.45, 0.06);
-      });
-
-      replayEnvelopeBtn.addEventListener('click', () => {
-        state.envelopeOpened = false;
-        holdProgress = 0;
-        updateSealRing();
-        royalEnvelope.classList.remove('opened');
-        phaseLetter.classList.remove('visible');
-        setTimeout(() => {
-          phaseLetter.classList.add('hidden');
-          phaseEnvelope.classList.remove('hidden');
-          phaseEnvelope.classList.add('flex');
-          void phaseEnvelope.offsetWidth;
-          phaseEnvelope.classList.remove('opacity-0');
-        }, 450);
-      });
-
-      /**
-       * ========================================================================
-       * MODO CREADOR OCULTO (TRIPLE TOQUE EN INSIGNIA ORIENTE O ?edit=1)
-       * ========================================================================
-       */
-      let tapCount = 0;
-      let tapTimer = null;
-
-      secretCreatorTrigger.addEventListener('click', () => {
-        tapCount++;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => { tapCount = 0; }, 900);
-        if (tapCount >= 3) {
-          tapCount = 0;
-          openCreatorModal();
-        }
-      });
-
-      function openCreatorModal() {
-        inputName.value = state.recipient;
-        inputClue.value = state.clue;
-        inputCustomNote.value = state.closingNote;
-        creatorFeedback.textContent = '';
-        creatorModal.classList.remove('hidden');
-        creatorModal.classList.add('flex');
-      }
-
-      closeCreatorBtn.addEventListener('click', () => {
-        creatorModal.classList.add('hidden');
-        creatorModal.classList.remove('flex');
-      });
-
-      applyChangesBtn.addEventListener('click', () => {
-        state.recipient = inputName.value.trim() || 'Paula';
-        state.clue = inputClue.value.trim() || state.clue;
-        state.closingNote = inputCustomNote.value.trim() || state.closingNote;
-        syncStateToUI();
-        creatorFeedback.textContent = '✅ Cambios aplicados en la vista previa.';
-      });
-
-      copyLinkBtn.addEventListener('click', () => {
-        state.recipient = inputName.value.trim() || 'Paula';
-        state.clue = inputClue.value.trim() || state.clue;
-        state.closingNote = inputCustomNote.value.trim() || state.closingNote;
-        syncStateToUI();
-
-        const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
-          n: state.recipient,
-          c: state.clue,
-          m: state.closingNote
-        }))));
-
-        const url = new URL(window.location.href);
-        url.searchParams.delete('edit');
-        url.searchParams.set('d', payload);
-
-        const temp = document.createElement('textarea');
-        temp.value = url.toString();
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand('copy');
-          creatorFeedback.textContent = '✅ Enlace personalizado copiado al portapapeles.';
-        } catch (e) {
-          creatorFeedback.textContent = '⚠️ Copia la URL desde la barra del navegador.';
-        }
-        document.body.removeChild(temp);
-      });
-
-      // Arranque
-      initFromUrl();
-      runRadarSequence();
-    })();
-  </script>
+        restartBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                climaxSection.classList.remove('revealed');
+                climaxSection.style.display = 'none';
+                letterMain.classList.remove('visible');
+                letterMain.style.display = 'none';
+                envelopeScreen.classList.remove('hidden-screen');
+                coalBtn.style.transform = 'translate(0, 0)';
+                coalBtn.textContent = 'Carbón (y funeraria)';
+                coalMoves = 0;
+            }, 450);
+        });
+    </script>
 </body>
 </html>
